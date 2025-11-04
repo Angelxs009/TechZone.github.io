@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="es">
+<head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TECHZONE – Celulares</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css"/>
+<script defer src="../js/data.js"></script>
+<script defer src="../js/i18n.js"></script>
+<script defer src="../js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-navy sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="./index.html">TECH<span class="text-primary">ZONE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample" aria-controls="navbarsExample" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarsExample">
+      <form class="d-flex ms-lg-3 my-2 my-lg-0 flex-grow-1" role="search" onsubmit="TZ.submitSearch(event)">
+        <input id="searchInput" class="form-control me-2" type="search" placeholder="Busca tu celular ideal…" aria-label="Buscar">
+        <button class="btn btn-primary" data-i18n="buscar" type="submit">Buscar</button>
+      </form>
+      <ul class="navbar-nav ms-lg-3 mb-2 mb-lg-0 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" data-i18n="productos" href="./productos.html">Productos</a></li>
+        <li class="nav-item"><a class="nav-link" data-i18n="acerca" href="./acerca.html">Acerca de</a></li>
+        <li class="nav-item"><a class="nav-link" data-i18n="contacto" href="./contacto.html">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" data-i18n="privacidad" href="./privacidad.html">Privacidad</a></li>
+        <li class="nav-item ms-2">
+          <button id="langToggle" class="btn btn-outline-light btn-sm" onclick="TZ.toggleLang()">ES/EN</button>
+        </li>
+        <li class="nav-item ms-2">
+          <a href="./carrito.html" class="btn btn-outline-light btn-sm" aria-label="Ver carrito">🛒 <span id="cartCount">0</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-4">
+  <h1 class="h2 mb-4" data-i18n="catalogo_celulares">Catálogo de celulares</h1>
+  <div class="row g-3">
+    <!-- Sidebar filtros a la izquierda -->
+    <aside class="col-12 col-lg-3">
+      <div class="card shadow-sm">
+        <div class="card-header fw-semibold" data-i18n="filtros">Filtros</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label" data-i18n="marca">Marca</label>
+            <select id="fMarca" class="form-select">
+              <option value="">Todas</option>
+              <option>Samsung</option><option>Apple</option><option>Xiaomi</option><option>Motorola</option>
+              <option>Google</option><option>OnePlus</option><option>Oppo</option><option>Huawei</option>
+              <option>Honor</option><option>Realme</option><option>Asus</option><option>Sony</option>
+              <option>Vivo</option><option>Nokia</option><option>ZTE</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" data-i18n="precio_min">Precio mín.</label>
+            <input id="fMin" type="number" min="0" class="form-control" placeholder="0"/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" data-i18n="precio_max">Precio máx.</label>
+            <input id="fMax" type="number" min="0" class="form-control" placeholder="2000"/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" data-i18n="ordenar">Ordenar</label>
+            <select id="fOrden" class="form-select">
+              <option value="">Relevancia</option>
+              <option value="precio_asc">Precio ↑</option>
+              <option value="precio_desc">Precio ↓</option>
+              <option value="rating_desc">Mejor rating</option>
+            </select>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" onclick="TZ.applyFilters()" data-i18n="aplicar">Aplicar</button>
+            <button class="btn btn-outline-secondary" onclick="TZ.clearFilters()" data-i18n="limpiar">Limpiar</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <!-- Grid productos a la derecha -->
+    <section class="col-12 col-lg-9">
+      <div id="catalogGrid" class="row g-3"></div>
+    </section>
+  </div>
+</main>
+<footer class="bg-navy text-white mt-5 py-4">
+  <div class="container d-flex flex-column flex-md-row justify-content-between small">
+    <div>© 2025 Ángel Loor – TECHZONE</div>
+    <div class="text-end">
+      <a class="link-light me-2" href="./privacidad.html" data-i18n="privacidad">Política de privacidad</a>
+      <a class="link-light" href="./contacto.html" data-i18n="contacto">Contacto</a>
+    </div>
+  </div>
+</footer>
+<div id="tz-toast" class="toast align-items-center text-bg-primary border-0 position-fixed bottom-0 start-50 translate-middle-x mb-4" role="status" aria-live="polite" aria-atomic="true">
+  <div class="d-flex">
+    <div class="toast-body" id="tz-toast-body">Ok</div>
+    <button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="TZ.hideToast()"></button>
+  </div>
+</div>
+
+</body></html>
